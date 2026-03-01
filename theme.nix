@@ -1,4 +1,3 @@
-
 { lib, ... }:
 
 {
@@ -20,4 +19,4 @@
     description = "Cryonix Color Palette";
     type        = lib.types.attrsOf lib.types.str;
   };
-};
+}
