@@ -1,4 +1,3 @@
-
 { config, lib, pkgs, ... }:
 let
 
@@ -64,4 +63,4 @@ in {
       systemPackages = [ pkgs.wofi ];
     };
   };
-};
+}
