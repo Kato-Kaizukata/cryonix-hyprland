@@ -3,21 +3,52 @@
 let
 # --\[ Config ]/--
   cfg = config.cryonix;
-# --\[ Palette ]/--
-  colors = {
-  # [ General]
-    background    = "#161618";  foreground    = "#242628";
-  # [ Accent ]
-    blackNormal   = "#0e0e0F";  blackBright   = "#52617a";
-    redNormal     = "#0053ff";  redBright     = "#3377ff";
-    greenNormal   = "#5cc2d6";  greenBright   = "#85d1e0";
-    yellowNormal  = "#94c7d1";  yellowBright  = "#B8dae0";
-    blueNormal    = "#5c85d6";  blueBright    = "#85a3e0";
-    magentaNormal = "#2952a3";  magentaBright = "#3366cc";
-    cyanNormal    = "#5Ca4d6";  cyanBright    = "#85bae0";
-    whiteNormal   = "#D6e0f5";  whiteBright   = "#edf1f7";
-  };
+  colors = cfg.palette;
 
+
+# --\[ FastFetch Config ]/--
+  fastfetchConfig = pkgs.writeText "fastfetch.jsonc" ''
+  {
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "display": {
+      "keyWidth": 15,
+      "separator": "",
+      "size": {"maxPrefix": "MB",  "ndigits": 0 }
+    },
+
+    "logo": {
+      "padding": {"top": 0, "left": 2},
+      "source": "/etc/cryonix/assets/cryonix.sixel",  "type": "file-raw",
+   //   "width": 36,  "height": 21
+    },
+
+    "modules": [
+   // draw borders first to make colors of left and right border consistant
+      {"key": "🮣───────────🮢",  "type": "custom"},
+      {"key": "│           │\u001b[11D\u001b[34mIdentity", "type": "title"},
+      {"key": "│ ───────── │",                             "type": "custom"},
+      {"key": "│           │\u001b[11D\u001b[34mSystem",   "type": "os"},
+      {"key": "│           │\u001b[11D\u001b[34mDevice",   "type": "host"},
+      {"key": "│           │\u001b[11D\u001b[34mKernel",   "type": "kernel"},
+      {"key": "│           │\u001b[11D\u001b[34mPackages", "type": "packages"},
+      {"key": "│ ───────── │",                             "type": "custom"},
+      {"key": "│           │\u001b[11D\u001b[34mUptime",   "type": "uptime"},
+      {"key": "│           │\u001b[11D\u001b[34mDesktop",  "type": "de"},
+      {"key": "│           │\u001b[11D\u001b[34mWindow",   "type": "wm"},
+      {"key": "│           │\u001b[11D\u001b[34mTerminal", "type": "terminal"},
+      {"key": "│ ───────── │",                             "type": "custom"},
+      {"key": "│           │\u001b[11D\u001b[34mDisplay",  "type": "display"},
+      {"key": "│           │\u001b[11D\u001b[34mCore",     "type": "cpu"},
+      {"key": "│           │\u001b[11D\u001b[34mGraphic",  "type": "gpu"},
+      {"key": "│           │\u001b[11D\u001b[34mStorage",  "type": "disk"},
+      {"key": "│           │\u001b[11D\u001b[34mMemory",   "type": "memory"},
+      {"key": "├───────────┤",                             "type": "custom"},
+      {"key": "│           │\u001b[11D\u001b[mPalette",    "type": "colors",  "symbol": "square"},
+      {"key": "🮡───────────🮠",                             "type": "custom"}
+    ]
+  }
+  '';
 
 # --\[ Neovim Config ]/--
   nvimCustomRC = ''
@@ -184,99 +215,6 @@ let
   '';
 
 
-
-# --\[ Oh-My-Posh Config ]/--
-  ompConfig = pkgs.writeText "cryonix.omp.toml" ''
-  #:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
-
-  version = 2
-  console_title_template = '{{ .Folder }}'
-
-  [[blocks]]
-    type = 'prompt'
-    alignment = 'left'
-
-    [[blocks.segments]]
-      type = 'os'
-      style = 'diamond'
-      foreground = 'p:void-text'
-      background = 'p:crystal-top-end'
-      trailing_diamond = ''
-      template = ' {{ if .WSL }}WSL at {{ end }}{{.Icon}} '
-
-      [blocks.segments.properties]
-        nixos = ''
-
-    [[blocks.segments]]
-      type = 'text'
-      style = 'diamond'
-      foreground = 'p:crystal-text-dark'
-      background = 'p:crystal-top-mid'
-      trailing_diamond = ''
-      template = ' {{ if .Env.IN_NIX_SHELL }}nix-shell{{ else }}{{ .UserName }}@{{ .HostName }}{{ end }} '
-
-      [blocks.segments.properties]
-        branch_icon = ''
-        fetch_status = true
-        fetch_upstream_icon = true
-        fetch_worktree_icon = true
-
-    [[blocks.segments]]
-      type = 'path'
-      style = 'plain'
-      foreground = 'p:crystal-text-glow'
-      background = 'transparent'
-      template = ' {{ .Path }} '
-
-      [blocks.segments.properties]
-        folder_separator_icon = '/'
-        style = 'full'
-
-  [[blocks]]
-    type = 'prompt'
-    alignment = 'right'
-    newline = false
-
-    [[blocks.segments]]
-      type = 'git'
-      style = 'diamond'
-      foreground = 'p:crystal-void-text'
-      background = 'p:crystal-void-back'
-      leading_diamond = ''
-      trailing_diamond = ''
-      template = ' {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Staging.Changed) (.Working.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} '
-
-  [[blocks]]
-    type = 'prompt'
-    alignment = 'left'
-    newline = true
-
-    [[blocks.segments]]
-      type = 'executiontime'
-      style = 'diamond'
-      foreground = 'p:crystal-text-light'
-      background = 'p:crystal-low-mid'
-      trailing_diamond = ''
-      template = ' {{ .FormattedMs }} 󰅂'
-
-      [blocks.segments.properties]
-        always_enabled = true
-        style = 'round'
-
-  [palette]
-    crystal-low-end = 'lightRed'
-    crystal-low-mid = 'magenta'
-    crystal-text-dark = 'magenta'
-    crystal-text-glow = 'lightCyan'
-    crystal-text-light = 'lightCyan'
-    crystal-top-end = 'blue'
-    crystal-top-lit = 'lightCyan'
-    crystal-top-mid = 'lightCyan'
-    crystal-void-back = 'lightRed'
-    crystal-void-text = 'white'
-  '';
-
-
 # --\[ Tmux Config ]/--
   tmuxConfig = ''
   # 256 color
@@ -390,6 +328,8 @@ in { # <<\\ Options //>>--------------------------------------------
 
   # --\[ Environment ]/--
     environment = {
+      etc."cryonix/assets/cryonix.sixel".source = ./fragments/assets/cryonix.sixel;
+    
       systemPackages = with pkgs; [
         nixd         # - Nix Language server
         oh-my-posh   # - Prompt Theme engine
@@ -419,6 +359,9 @@ in { # <<\\ Options //>>--------------------------------------------
 
   # --\[ Programs ]/--
     programs = {
+    # [ FastFetch ]
+      bash.shellAliases.cryofetch = "fastfetch -c ${fastfetchConfig}";
+
     # [ Desktop ]
       dconf = lib.mkIf cfg.desktop.enable {
         enable = true;
@@ -439,11 +382,6 @@ in { # <<\\ Options //>>--------------------------------------------
       hyprland = lib.mkIf cfg.desktop.enable { enable = true; };
       hyprlock = lib.mkIf cfg.desktop.enable { enable = true; };
       waybar   = lib.mkIf cfg.desktop.enable { enable = true; };
-
-    # [ Oh-My-Posh ]
-      bash = lib.mkIf cfg.oh-my-posh.enable {
-        promptInit = ''eval "$(oh-my-posh init bash -c ${ompConfig})"'';
-      };
 
     # [ Neovim ]
       neovim = lib.mkIf cfg.neovim.enable {
