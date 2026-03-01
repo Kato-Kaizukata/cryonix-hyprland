@@ -3,6 +3,6 @@
 
 
   outputs = { ... }: {
-    nixosModules.cryonix = import ./default.nix;
+    nixosModules.default = import ./default.nix;
   };
 }
