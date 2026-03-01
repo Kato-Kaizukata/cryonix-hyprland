@@ -362,6 +362,12 @@ in { # <<\\ Options //>>--------------------------------------------
       type        = lib.types.bool;
     };
 
+    wofi.enable   = lib.mkOption {
+      default     = false;
+      description = "Enable Cryonix Theme for Wofi";
+      type        = lib.types.bool;
+    };
+
     yazi.enable   = lib.mkOption {
       default     = false;
       description = "Enable Cryonix Theme for Yazi";
