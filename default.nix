@@ -278,7 +278,7 @@ let
 
 
 # --\[ Tmux Config ]/--
-  tmuxConfig = pkgs.writeText "tmux.conf" ''
+  tmuxConfig = ''
   # 256 color
     set -g default-terminal "alacritty"
     set-option -sa terminal-overrides ",alacritty*:Tc" 
