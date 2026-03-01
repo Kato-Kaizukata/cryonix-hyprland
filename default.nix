@@ -1,4 +1,3 @@
-
 { config, lib, pkgs, ... }:
 let
 # --\[ Config ]/--
@@ -20,7 +19,7 @@ let
 
 
 # --\[ Neovim Config ]/--
-  nvimCustomRC = pkgs.writeText "init.vim" ''
+  nvimCustomRC = ''
   lua << END
     vim.cmd("highlight clear")
     vim.o.number = true
@@ -80,7 +79,7 @@ let
     vim.keymap.set("n", "<C-n>", vim.cmd.NvimTreeToggle, { silent = true })
   END
   '';
-  nvimPluginBufferline = pkgs.writeText "bufferline.lua" ''
+  nvimPluginBufferline = ''
   require("bufferline").setup({
     options = {
       themeable = true,
@@ -138,7 +137,7 @@ let
     }),
   })
   '';
-  nvimPluginNvimtree = pkgs.writeText "nvim-tree.lua" ''
+  nvimPluginNvimtree = ''
   require("nvim-tree").setup({
     view = {
       cursorline = false,
@@ -160,7 +159,7 @@ let
   hl("NvimTreeNormal",       { ctermbg = 234 })
   hl("NvimTreeWinSeparator", { ctermfg = 5   })
   '';
-  nvimCryonix = pkgs.writeText "cryonix_line.lua" ''
+  nvimCryonix = ''
   -- Copyright (c) 2026 Kato Kaizukata
   -- GPL3 License
   -- stylua: ignore
@@ -472,10 +471,10 @@ in { # <<\\ Options //>>--------------------------------------------
           ];};
 	};
 	runtime = {
-	  "after/plugin/bufferline.lua".source         = nvimPluginBufferline;
-          "after/plugin/cmp.lua".source                = nvimPluginCMP;
-	  "after/plugin/nvim-tree.lua".source          = nvimPluginNvimtree;
-	  "lua/lualine/themes/cryonix_line.lua".source = nvimCryonix;
+	  "after/plugin/bufferline.lua".text         = nvimPluginBufferline;
+      "after/plugin/cmp.lua".text                = nvimPluginCMP;
+	  "after/plugin/nvim-tree.lua".text          = nvimPluginNvimtree;
+	  "lua/lualine/themes/cryonix_line.lua".text = nvimCryonix;
 	};
         defaultEditor = true;
         enable        = true;
