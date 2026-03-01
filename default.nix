@@ -472,10 +472,10 @@ in { # <<\\ Options //>>--------------------------------------------
           ];};
 	};
 	runtime = {
-	  "after/plugin/bufferline.lua".text         = nvimPluginBufferline;
-          "after/plugin/cmp.lua".text                = nvimPluginCMP;
-	  "after/plugin/nvim-tree.lua".text          = nvimPluginNvimtree;
-	  "lua/lualine/themes/cryonix_line.lua".text = nvimCryonix;
+	  "after/plugin/bufferline.lua".source         = nvimPluginBufferline;
+          "after/plugin/cmp.lua".source                = nvimPluginCMP;
+	  "after/plugin/nvim-tree.lua".source          = nvimPluginNvimtree;
+	  "lua/lualine/themes/cryonix_line.lua".source = nvimCryonix;
 	};
         defaultEditor = true;
         enable        = true;
