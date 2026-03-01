@@ -1,3 +1,4 @@
+
 { config, lib, pkgs, ... }:
 let
 # --\[ Config ]/--
@@ -390,17 +391,9 @@ in { # <<\\ Options //>>--------------------------------------------
   # --\[ Environment ]/--
     environment = {
       systemPackages = with pkgs; [
-      # [ Library ]
-        gtk3.dev
-        nixd                     # Nix Language server
-        sassc                    # Libsass frontend
-      # ueberzug
-      # [ Theme ]
-        oh-my-posh               # Prompt Theme engine
-      # [ Wayland ]
-      # mako                     # Minimal Wayland Notification
-        terminal-colors          # XTerm Color viewer
-        wbg                      # Wayland Background
+        nixd         # - Nix Language server
+        oh-my-posh   # - Prompt Theme engine
+        wbg          # - Wayland Background
       ];
 
       sessionVariables = {
@@ -472,7 +465,7 @@ in { # <<\\ Options //>>--------------------------------------------
 	};
 	runtime = {
 	  "after/plugin/bufferline.lua".text         = nvimPluginBufferline;
-      "after/plugin/cmp.lua".text                = nvimPluginCMP;
+          "after/plugin/cmp.lua".text                = nvimPluginCMP;
 	  "after/plugin/nvim-tree.lua".text          = nvimPluginNvimtree;
 	  "lua/lualine/themes/cryonix_line.lua".text = nvimCryonix;
 	};
