@@ -114,7 +114,7 @@ let
   hl("BufferLineTabSeparatorSelected", { ctermfg = 235 })
   hl("BufferLineWarning",              { ctermfg = 1   })
   ''; 
-  nvimPluginCMP = pkgs.writeText "cmp.lua" ''
+  nvimPluginCMP = ''
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
   local cmp = require'cmp'
   cmp.setup({
