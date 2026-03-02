@@ -257,6 +257,7 @@ in { # <<\\ Options //>>--------------------------------------------
     ./theme.nix
     ./fragments/alacritty.nix
     ./fragments/desktop.nix
+    ./fragments/packages.nix
     ./fragments/wofi.nix
   ];
 
