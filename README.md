@@ -54,7 +54,6 @@ cryonix.tmux.enable        # default = true
 cryonix.wofi.enable        # default = false
 cryonix.yazi.enable        # default = false
 ```
-> (T) = enabled by default, (F) = disabled by default.  
 > `yazi` are disabled by default since there not much to modify, at least in NixOS 24.05...
 
 To uninstall the installed themes for `btop`,`clipse`,`mc`, do `$ cryonix-uninstall`.  
