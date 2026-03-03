@@ -1,6 +1,6 @@
 # Folder
-config
-visuals
+./config
+./visuals
 
 # Filetype
 **/*.png
