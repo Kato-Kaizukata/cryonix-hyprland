@@ -41,7 +41,7 @@ For example:
 }
 ```
 After this step is done, please add `exec-once = waybar &` into your hyprland.conf,  
-or if you haven't using Hyprland beforehand, copy and exec this code:
+or if you haven't using Hyprland beforehand, copy and run this command:
 ```
 mkdir -p $HOME/.config/hypr && \
 wget https://codeberg.org/Kato_Kaizukata/cryonix/raw/branch/main/config/hyprland.conf -O $HOME/.config/hypr/hyprland.conf
