@@ -77,10 +77,35 @@ let
 	"min": 1},
 
       "buttons-grid": {"actions":[
-        {"label": "[󰤯]",  "command": ""},
-        {"label": "[]",  "command": "hyprctl dispatch exec 'alacritty -e bluetuith'"},
-        {"label": "[󰅌]",  "command": "hyprctl dispatch exec 'alacritty --class clipse -e clipse'"},
-        {"label": "[]",  "command": "${shellMpris}"}
+        {
+	  "label":          "[󰤯]",
+	  "type":           "toggle",
+	  "command":        "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+	  "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
+	},
+	{
+	  "label":          "[󰂯]",
+	  "type":           "toggle",
+	  "command":        "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && bluetoothctl power on || bluetoothctl power off'",
+	  "update-command": "bluetoothctl show | grep -q 'Powered: yes' && echo true || echo false"
+	},
+	{
+	  "label":          "[]",
+	  "type":           "toggle",
+	  "command":        "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wwan on || nmcli radio wwan off'",
+	  "update-command": "sh -c '[[ $(nmcli radio wwan) == \"enabled\" ]] && echo true || echo false'"
+	},
+	{
+	  "label":          "[󰀝]",
+	  "active":         false,
+	  "type":           "toggle",
+	  "command":        "sh -c 'if [[ $SWAYNC_TOGGLE_STATE == true ]]; then rfkill unblock all; else rfkill block all; fi'",
+	  "update-command": "rfkill list | grep 'Soft blocked: yes' && echo false || echo true"
+	},
+	{"label": "[󱛆]",  "command": "hyprctl dispatch exec 'alacritty -e nmtui'"},
+        {"label": "[󰂳]",  "command": "hyprctl dispatch exec 'alacritty -e bluetuith'"},
+        {"label": "[]",  "command": "${shellMpris}"},
+        {"label": "[󰅌]",  "command": "hyprctl dispatch exec 'alacritty --class clipse -e clipse'"}
       ]}
     }
   }
