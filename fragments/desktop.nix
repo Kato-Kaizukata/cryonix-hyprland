@@ -133,8 +133,8 @@ let
 
     .notification-action,
     .notification-default-action {
-        background: @module_bg;  color: @crystal_text;
-        border: none;  padding: 4px;}
+        background: @module_bg;  color:   @crystal_text;
+        border:     none;        padding: 4px;}
 
     .notification-action:hover,
     .notification-default-action:hover {
@@ -150,33 +150,28 @@ let
         border-bottom-right-radius: 0;}
 
  /* [Close button] */
-    .close-button {
-        background: transparent;  color: @module_accent;
-        border: none;}
+    .close-button       {background: transparent;  color: @module_accent;  border: none;}
     .close-button:hover {background: @crystal_glow;}
 
  /* [Text] */
-    .text-box.body, .text-box.summary, .text-box.time {
-        color: @crystal_text;}
+    .text-box.body, .text-box.summary, .text-box.time {color: @crystal_text;}
 
  /* [Inline reply] */
     .inline-reply-entry {
         background: @module_bg;  color: @crystal_text;
         border: 2px solid @module_accent;}
     .inline-reply-button {
-        background: @module_accent;  color: @crystal_text;
-        border: none;}
+        background: @module_accent;  color: @crystal_text;  border: none;}
      
     .inline-reply-button:hover {background: @crystal_glow;}
     .inline-reply-button:disabled {
-        background: none;  color: ${colors.blackBright};
-        border-color: transparent;}
+        background: none;  color: ${colors.blackBright};  border-color: transparent;}
 
  /* --\[Notification Group]/-- */
     .notification-group.collapsed       .notification {background: @module_fg;}
     .notification-group.collapsed:hover .notification {background: @crystal_glow;}
-    .notification-group.collapsed .notification-action,
-    .notification-group.collapsed .notification-default-action {opacity: 80;}
+    .notification-group.collapsed       .notification-action,
+    .notification-group.collapsed       .notification-default-action {opacity: 80;}
 
  /* [Floating Notification] */
     .floating-notifications               {background: @module_fg;}
@@ -207,9 +202,10 @@ let
 
  /* [Button] */
     .widget-title > button, .widget-inhibitors > button {
-        background: ${colors.cyanBright};  color: ${colors.blackNormal};
+        background: ${colors.cyanBright};
+	color:      ${colors.blackNormal};
 	font-size: 24px;  font-weight: bold;
-        border: none;     margin: 0px;  padding: 0px;}
+        border:    none;  margin:      0px;  padding: 0px;}
     .widget-title > button:hover, .widget-inhibitors > button:hover {
         background: @module_light;}
 
@@ -226,17 +222,19 @@ let
 
  /* [Buttons grid] */
     .widget-buttons-grid {
-        background: transparent;
-        margin: 0px;  padding: 0px;}
+        background: transparent;  margin: 0px;  padding: 18px 6px;}
     .widget-buttons-grid button {
-        background: transparent;  color: @module_accent;
-        border: none;             font-weight: bold;}
+        background: transparent;  color:       @module_accent;
+        border:     none;         font-weight: bold;}
+    .widget-buttons-grid button.toggle:checked {
+        background: @module_accent;  color:       @crystal_text;
+	border:     none;            font-weight: bold;}
 
  /* --\[MPRIS]/-- */
     .widget-mpris-player {
         background: rgba(0, 0, 0, 0.4);
         box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.4);
-	margin: 0px;  padding: 0px;}
+	margin:     0px;  padding: 0px;}
     .widget-mpris-player button:hover         {background:       @module_light;}
     .widget-mpris-player > box > button:hover {background-color: @crystal_glow;}
     .widget-mpris-title {font-weight: bold;}
@@ -367,14 +365,10 @@ let
 	"exec-if": "which swaync-client",
         "format":  " <span size='20pt'>{icon}</span>",
 	"format-icons": {
-	  "notification": "󰼩",
-	  "none": "󰜗",
-	  "dnd-notification": "󰼩",
-	  "dnd-none": "󰜗",
-	  "inhibited-notification": "󰼩",
-	  "inhibited-none": "󱓣",
-	  "dnd-inhibited-notification": "󰼩",
-	  "dnd-inhibited-none": "󱓣"},
+	  "notification":               "󰼩",  "none":               "󰜗",
+	  "dnd-notification":           "󰼩",  "dnd-none":           "󰜗",
+	  "inhibited-notification":     "󰼩",  "inhibited-none":     "󱓣",
+	  "dnd-inhibited-notification": "󰼩",  "dnd-inhibited-none": "󱓣"},
 	"on-click": "swaync-client -t -sw",
 	"return-type": "json",
 	"tooltip": false}
@@ -534,6 +528,17 @@ in {
 
 
   config = lib.mkIf cfg.desktop.enable {
+    boot = {
+      kernelParams = [ "quiet" "splash" ];
+
+      plymouth = {
+        enable = true;
+        font   = "${pkgs.terminus_font_ttf}/share/fonts/truetype/TerminusTTF.ttf";
+	logo   = "${pkgs.nixos-icons}/share/icons/hicolor/64x64/apps/nix-snowflake.png";
+      };
+    };
+
+    
     environment = {
       etc = {
       # [ Sway Notiication Center ]
@@ -552,10 +557,15 @@ in {
         "wlogout/layout".source    = wlogoutConfig;
 	"wlogout/style.css".source = wlogoutStyle; 
       };
+      sessionVariables = {
+        GTK_THEME  = "Materia-dark";
+	ICON_THEME = "Fluent-dark";
+      };
       systemPackages = with pkgs; [
       # [ Theme ]
         fluent-icon-theme
 	materia-theme
+	terminus_font_ttf
       # [ Tools ]
         bluetuith
 	clipse
