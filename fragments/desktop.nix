@@ -350,8 +350,8 @@ let
 	"format": " Bat.0 [{capacity}%] ",
 	"interval": 1,
 	"states": {
-	  "warning":  30,
-	  "critical": 15
+	  "warning":  20,
+	  "critical": 5
 	},
       },
       "battery#1": {
@@ -360,8 +360,8 @@ let
 	"format": "/ 1 [{capacity}%] ",
 	"interval": 1,
 	"states": {
-	  "warning":  30,
-	  "critical": 15
+	  "warning":  20,
+	  "critical": 5
 	},
       },
 
