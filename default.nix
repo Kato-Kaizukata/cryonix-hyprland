@@ -43,6 +43,7 @@ let
       {"key": "│           │\u001b[11D\u001b[34mGraphic",  "type": "gpu"},
       {"key": "│           │\u001b[11D\u001b[34mStorage",  "type": "disk"},
       {"key": "│           │\u001b[11D\u001b[34mMemory",   "type": "memory"},
+      {"key": "│           │\u001b[11D\u001b[34mBattery",  "type": "battery"},
       {"key": "├───────────┤",                             "type": "custom"},
       {"key": "│           │\u001b[11D\u001b[mPalette",    "type": "colors",  "symbol": "square"},
       {"key": "🮡───────────🮠",                             "type": "custom"}
