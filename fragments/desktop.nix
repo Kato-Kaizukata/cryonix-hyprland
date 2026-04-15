@@ -252,26 +252,23 @@ let
 
       "modules-left": [
         "custom/canvas-top-left",
-	"custom/fragment-top-left",
-	"network",
+	"custom/fragment-top-left",  "network",
 	"custom/fragment-top-right"
       ],
       "modules-center": [
-	"custom/module-top-right",
-	"hyprland/window",
+	"custom/module-top-right",  "hyprland/window",
 	"custom/module-top-left"
       ],
       "modules-right": [
-        "custom/fragment-top-left",
-	"clock",
+        "custom/fragment-top-left",  "clock",
 	"custom/fragment-top-right",
         "custom/canvas-top-right"
       ],
 
-      "custom/canvas-top-left":  {"format": "",  "tooltip": false },
-      "custom/canvas-top-right": {"format": "",  "tooltip": false },
-      "custom/module-top-left":  {"format": "",  "tooltip": false },
-      "custom/module-top-right": {"format": "",  "tooltip": false },
+      "custom/canvas-top-left":    {"format": "",  "tooltip": false },
+      "custom/canvas-top-right":   {"format": "",  "tooltip": false },
+      "custom/module-top-left":    {"format": "",  "tooltip": false },
+      "custom/module-top-right":   {"format": "",  "tooltip": false },
 
       "custom/fragment-top-left":  {"format": "",  "tooltip": false },
       "custom/fragment-top-right": {"format": "",  "tooltip": false },
@@ -303,7 +300,7 @@ let
 	"format": " {:%a %d-%b-%Y / %T %Z} ",
 	"interval": 1,
 	"tooltip-format": "{calendar}"}
-    },
+   },
  // ends of Top waybar
 
  // Bottom waybar
@@ -318,19 +315,24 @@ let
 	"custom/module-bottom-left"
       ],
       "modules-right": [
-	"custom/module-bottom-right",  "keyboard-state",
-	"custom/divide-bottom-right",  "custom/osk",
-	"custom/divide-bottom-right",  "wireplumber",
-	"custom/divide-bottom-right",  "custom/notification",
+        "custom/fragment-bottom-left",  "battery#0", "battery#1",
+	"custom/fragment-bottom-right",
+	"custom/module-bottom-right",   "keyboard-state",
+	"custom/divide-bottom-right",   "custom/osk",
+	"custom/divide-bottom-right",   "wireplumber",
+	"custom/divide-bottom-right",   "custom/notification",
         "custom/canvas-bottom-right"
       ],
 
-      "custom/canvas-bottom-left":  {"format": "",  "tooltip": false },
-      "custom/canvas-bottom-right": {"format": "",  "tooltip": false },
-      "custom/divide-bottom-left":  {"format": "",  "tooltip": false },
-      "custom/divide-bottom-right": {"format": "",  "tooltip": false },
-      "custom/module-bottom-left":  {"format": "",  "tooltip": false },
-      "custom/module-bottom-right": {"format": "",  "tooltip": false },
+      "custom/canvas-bottom-left":    {"format": "",  "tooltip": false },
+      "custom/canvas-bottom-right":   {"format": "",  "tooltip": false },
+      "custom/divide-bottom-left":    {"format": "",  "tooltip": false },
+      "custom/divide-bottom-right":   {"format": "",  "tooltip": false },
+      "custom/module-bottom-left":    {"format": "",  "tooltip": false },
+      "custom/module-bottom-right":   {"format": "",  "tooltip": false },
+
+      "custom/fragment-bottom-left":  {"format": "",  "tooltip": false },
+      "custom/fragment-bottom-right": {"format": "",  "tooltip": false },
 
       "custom/menu": {
         "format": " ",
@@ -339,7 +341,29 @@ let
 
       "hyprland/workspaces": {
         "format": "{icon}",
+	"format-icons": {"active": ""},
 	"persistent-workspaces": {"*": 9}},
+
+      "battery#0": {
+        "bat": "BAT0",
+	"bat-compatibility": true,
+	"format": " Bat.0 [{capacity}%] ",
+	"interval": 1,
+	"states": {
+	  "warning":  30,
+	  "critical": 15
+	},
+      },
+      "battery#1": {
+        "bat": "BAT1",
+	"bat-compatibility": true,
+	"format": "/ 1 [{capacity}%] ",
+	"interval": 1,
+	"states": {
+	  "warning":  30,
+	  "critical": 15
+	},
+      },
 
       "keyboard-state": {
         "capslock": true,
@@ -377,10 +401,11 @@ let
   ]
   '';
   waybarStyle = pkgs.writeText "style.css" ''
-    @define-color top_module    rgba(0, 0, 0, 0.4);
-    @define-color top_fragments ${colors.blueNormal};
-    @define-color bottom_module ${colors.background};
-    @define-color crystal_text  ${colors.whiteNormal};
+    @define-color top_module       rgba(0, 0, 0, 0.6);
+    @define-color top_fragments    ${colors.blueNormal};
+    @define-color bottom_module    ${colors.background};
+    @define-color bottom_fragments ${colors.whiteNormal};
+    @define-color crystal_text     ${colors.whiteNormal};
 
     * {font-family: "Terminess Nerd Font Propo";}
 
@@ -394,13 +419,14 @@ let
     #custom-module-bottom-left, #custom-module-bottom-right {
         font-size: 30px;}
 
-    #custom-fragment-top-left,  #custom-fragment-top-right {
+    #custom-fragment-top-left,    #custom-fragment-top-right,
+    #custom-fragment-bottom-left, #custom-fragment-bottom-right {
         font-size: 18px;}
 
     #custom-osk {
         font-size: 20px;}
 
-    #clock, #keyboard-state, #network, #window, #wireplumber {
+    #battery, #clock, #keyboard-state, #network, #window, #wireplumber {
         font-size: 16px;}
 
  /* [Corner color] */
@@ -418,11 +444,9 @@ let
     #custom-module-top-left,    #custom-module-top-right {
         color: @top_module;}
 
- /* [Top Bar Module background] */
+ /* [Top Bar Fragment background] */
     #custom-fragment-top-left,  #custom-fragment-top-right {
         color: @top_fragments;}
-
- /* [Top Bar Fragment background] */
     #network, #clock {
         background-image: linear-gradient(
 	    to top,
@@ -447,7 +471,23 @@ let
     #custom-divide-bottom-left, #custom-divide-bottom-right {
         color: ${colors.blackBright};  font-size: 18px;}
 
+ /* [Bottom Bar Fragment background] */
+    #custom-fragment-bottom-left, #custom-fragment-bottom-right {
+        color: @bottom_fragments;}
+    #battery {
+        background-image: linear-gradient(
+	    to top,
+	    transparent       20%,
+	    @bottom_fragments 20%,
+	    @bottom_fragments 80%,
+	    transparent       80%);}
+
     #custom-menu {color: ${colors.blueNormal};  font-size: 24px;}
+
+ /* [Battery Module] */
+    #battery          {color: ${colors.magentaNormal};}
+    #battery-warning  {color: ${colors.redNormal};}
+    #battery-critical {color: ${colors.blackNormal};}
 
  /* [Hyprland Module] */
     #window {
@@ -458,12 +498,12 @@ let
 
     #workspaces button {font-size: 18px;}
     #workspaces button {
-        margin:    0px;
-        padding:   0px 5px;}
-    #workspaces button.active     {color: ${colors.redBright};}
-    #workspaces button.persistent {color: ${colors.blueBright};}
-    #workspaces button.visible    {color: ${colors.redBright};}
-    #workspaces button.empty      {color: ${colors.blackBright};}
+        margin:  0px;
+        padding: 0px 5px;}
+    #workspaces button.empty   {color: ${colors.blackBright};}
+    #workspaces button.visible {color: ${colors.blueNormal};}
+    #workspaces button.default {color: ${colors.blueNormal};}
+    #workspaces button.active  {color: ${colors.redBright};}
 
  /* [Notification Module] */
     #custom-notification {color: ${colors.cyanBright};}
