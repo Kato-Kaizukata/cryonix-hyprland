@@ -101,3 +101,43 @@ Firefox theme: [Mozilla Addons](https://addons.mozilla.org/en-US/firefox/addon/c
 ![MC-in-Tmux](visuals/mc-in-tmux.png)  
 ### Neovim
 ![Neovim](visuals/neovim.png)  
+### Sway Notification Center
+![SwayNotificationCenter](visuals/swaync.png)  
+> Note: You need this part to use the hotspot button under wifi toggle to your config:
+```
+networking = {
+  firewall = {
+    enable = true;
+    allowedTCPPorts = [ 53 80 443 ]; # - not sure if these part for hotspot or openvpn.
+    allowedUDPPorts = [ 53 67 68 ];  #   you may ignore it for first try...
+  };
+
+  networkmanager = {
+    enable = true;
+    ensureProfiles.profiles = {
+      hotspot = {
+	    connection = {
+	      autoconnect    = false;     # - don't set to "true" unless you want to host every boot
+	      id             = "hotspot";
+	      interface-name = "wlp2s0";  # - leave it or replace with "wlan0" depends on your hardware
+	      type           = "wifi";
+	    };
+	    ipv4.method = "shared";
+	    ipv6.method = "ignore";
+	    wifi = {
+	      band = "bg";
+	      mode = "ap";
+	      ssid = "Dell Latitude 7212"; # - rename this into whatever you want to be seen on other devices.
+	    };
+	    wifi-security = {
+	      group    = "ccmp";
+	      key-mgmt = "wpa-psk";
+	      pairwise = "ccmp";
+	      proto    = "rsn";
+	      psk      = "12345678"; # - put desired password here or just set it as ""/null (untested).
+	    };
+	  };
+    };
+  };
+};
+```
