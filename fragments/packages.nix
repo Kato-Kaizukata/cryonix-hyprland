@@ -2,7 +2,7 @@
 { config, lib, pkgs, ... }:
 let
 
-  cfg = config.cryonix;
+  cfg = config.cryonix-hyprde;
   colors = cfg.palette;
 
 
@@ -429,9 +429,9 @@ Bottom=5
 
   mkdir -p $HOME/.local/share/mc/skins
 
-  cp ${btopTheme}   $HOME/.config/btop/themes/cryonix.theme
-  cp ${clipseTheme} $HOME/.config/clipse/custom_theme.json
-  cp ${mcTheme}     $HOME/.local/share/mc/skins/cryonix.ini
+  cp -r ${btopTheme}   $HOME/.config/btop/themes/cryonix.theme
+  cp -r ${clipseTheme} $HOME/.config/clipse/custom_theme.json
+  cp -r ${mcTheme}     $HOME/.local/share/mc/skins/cryonix.ini
   '';
   scriptUnin = ''
   #!/bin/sh
@@ -439,6 +439,12 @@ Bottom=5
   rm $HOME/.config/btop/themes/cryonix.theme
   rm $HOME/.config/clipse/custom_theme.json
   rm $HOME/.local/share/mc/skins/cryonix.ini
+  '';
+  scriptReload = ''
+  #!/bin/sh
+
+  pkill swaync && swaync & disown
+  pkill waybar && waybar & disown
   '';
 
 
@@ -454,6 +460,7 @@ in {
     programs.bash.shellAliases = {
       cryonix-init      = scriptInit;
       cryonix-uninstall = scriptUnin;
+      cryonix-reload    = scriptReload;
     };
   };
 }

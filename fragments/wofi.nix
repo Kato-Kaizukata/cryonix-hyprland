@@ -2,7 +2,7 @@
 { config, lib, pkgs, ... }:
 let
 
-  cfg = config.cryonix;
+  cfg = config.cryonix-hyprde;
   colors = cfg.palette;
 
 

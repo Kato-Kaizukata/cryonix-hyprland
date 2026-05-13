@@ -4,7 +4,7 @@ let
 
   assetsWlogout = ./assets/wlogout;
 
-  cfg = config.cryonix;
+  cfg = config.cryonix-hyprde;
   colors = cfg.palette;
 
 
@@ -106,7 +106,7 @@ let
 	  "label":          "[󱄙]",
 	  "type":           "toggle",
 	  "command":        "sh -c 'if [[ $SWAYNC_TOGGLE_STATE == true ]]; then nmcli c up hotspot; else nmcli c down hotspot; fi'",
-	  "update-command": "nmcli | grep 'wlp2s0: connected to hotspot' && echo true || nmcli | grep 'wlan0: connected to hotspot' && echo true || echo false"
+	  "update-command": "nmcli | grep 'wlp2s0: connected to hotspot' && echo true || nmcli | grep 'wlan0: connected to hotspot' && echo true || nmcli | grep 'wlp2s0: disconnected' && echo false || nmcli | grep 'wlan0: disconnected' && echo false"
 	},
         {"label": "[󰂳]",  "command": "hyprctl dispatch exec 'alacritty -e bluetuith'"},
         {"label": "[]",  "command": "${shellMpris}"},
