@@ -1,8 +1,9 @@
+
 { lib, ... }:
 
 {
 
-  options.cryonix.palette = lib.mkOption {
+  options.cryonix-hyprde.palette = lib.mkOption {
     default = {
     # [ General]
       background    = "#161618";  foreground    = "#242628";
