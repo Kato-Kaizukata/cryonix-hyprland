@@ -1,5 +1,5 @@
 {
-  description = "Cryonix Theme sets for NixOS";
+  description = "Cryonix Theme sets for Hyprland, NixOS";
 
 
   outputs = { ... }: {

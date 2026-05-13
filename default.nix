@@ -263,7 +263,7 @@ in { # <<\\ Options //>>--------------------------------------------
   ];
 
 
-  options.cryonix = {
+  options.cryonix-hyprde = {
     enable = lib.mkEnableOption "Enable Cryonix Theme set";
 
     alacritty.enable = lib.mkOption {
@@ -318,7 +318,7 @@ in { # <<\\ Options //>>--------------------------------------------
 
   config = lib.mkIf cfg.enable {  
   # --\[ Console ]/--
-    console = lib.mkIf config.cryonix.console.enable {
+    console = lib.mkIf config.cryonix-hyprde.console.enable {
       colors = [
         "000000"  "0053ff"  "5cc2d6"  "94c7d1"  "5c85d6"  "2952a3"  "5ca4d6"  "d5dff4"
         "000000"  "3377ff"  "586475"  "657283"  "838c96"  "1e3c7a"  "939aa1"  "ecf0f6"
@@ -330,7 +330,7 @@ in { # <<\\ Options //>>--------------------------------------------
 
   # --\[ Environment ]/--
     environment = {
-      etc."cryonix/assets/cryonix.sixel".source = ./fragments/assets/cryonix.sixel;
+      etc."cryonix-hyprde/assets/cryonix.sixel".source = ./fragments/assets/cryonix.sixel;
     
       systemPackages = with pkgs; [
         nixd         # - Nix Language server
