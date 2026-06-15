@@ -19,7 +19,7 @@ let
 
     "logo": {
       "padding": {"top": 0, "left": 2},
-      "source": "/etc/cryonix/assets/cryonix.sixel",  "type": "file-raw",
+      "source": "/etc/cryonix-hyprde/assets/cryonix.sixel",  "type": "file-raw",
    //   "width": 36,  "height": 21
     },
 
