@@ -141,3 +141,4 @@ networking = {
   };
 };
 ```
+> Also usually mpd-mpris toggle often broke swaync, use `$ cryonix-reload` on temporal terminal when it does.
